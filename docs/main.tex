@@ -1,0 +1,55 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,tabularx,longtable,array,csquotes}
+\IfFileExists{cabin.sty}{\usepackage[condensed]{cabin}}{}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={CLAB - Entrega 2}}
+\graphicspath{{figuras/}{diagramas/}}
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large CLAB\par}
+\vspace{1cm}
+{\LARGE\bfseries Arquitectura de microservicios, API REST y contenerización\par}
+\vspace{0.8cm}
+{\large TA-PFC-E2 - Versión 2.0\par}
+\vspace{1cm}
+\begin{tabular}{|p{0.38\textwidth}|p{0.45\textwidth}|}
+\hline
+Integrante & Rol \\ \hline
+ & Responsable de Documentación \\ \hline
+ & Arquitecto \\ \hline
+ & Líder de Desarrollo \\ \hline
+ & Responsable de Calidad \\ \hline
+\end{tabular}
+\vfill
+Periodo académico:\par
+Fecha de entrega:\par
+\vspace{0.5cm}
+\url{https://github.com/Danxxx777/TA-PFC-E2-PFC-Entrega-2}
+\end{titlepage}
+\tableofcontents
+\newpage
+\input{secciones/00_entrega_1}
+\input{secciones/01_cambios}
+\input{secciones/02_arquitectura}
+\input{secciones/03_gateway}
+\input{secciones/04_api}
+\input{secciones/05_comunicacion}
+\input{secciones/06_seguridad}
+\input{secciones/07_contenedores}
+\input{secciones/08_resiliencia}
+\input{secciones/09_trazabilidad}
+\input{secciones/10_cap_riesgos}
+\input{secciones/11_adr}
+\input{secciones/12_prueba}
+\input{secciones/13_aportes}
+\input{secciones/14_ia}
+\printbibliography[title={Referencias}]
+\end{document}
