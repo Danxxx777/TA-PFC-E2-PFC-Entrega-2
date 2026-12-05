@@ -1,55 +1,76 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
+\documentclass[11pt,a4paper]{article}
+
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-tabla]{babel}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{graphicx,tabularx,longtable,array,csquotes}
-\IfFileExists{cabin.sty}{\usepackage[condensed]{cabin}}{}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage[backend=biber,style=ieee]{biblatex}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[margin=20mm]{geometry}
+\usepackage[spanish]{babel}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array,longtable}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[description]{style=unboxed,leftmargin=0pt,labelindent=0pt,labelsep=0.5em,font=\normalfont\bfseries,topsep=3pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\raggedbottom
+\usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=99]{biblatex}
+\renewcommand*{\bibfont}{\fontsize{9}{10}\selectfont}
+\setlength{\bibitemsep}{0pt}
+\DefineBibliographyStrings{spanish}{artno = {art\adddot}}
+\AtBeginBibliography{\setlength{\emergencystretch}{1em}}
 \addbibresource{referencias.bib}
+\addbibresource{arquitectura/fuentes-arquitectura.bib}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdfauthor={},pdftitle={CLAB - Entrega 2}}
-\graphicspath{{figuras/}{diagramas/}}
+
+\input{Carlos.tex}
+\input{Byron.tex}
+
 \begin{document}
-\begin{titlepage}
-\centering
-{\Large CLAB\par}
-\vspace{1cm}
-{\LARGE\bfseries Arquitectura de microservicios, API REST y contenerización\par}
-\vspace{0.8cm}
-{\large TA-PFC-E2 - Versión 2.0\par}
-\vspace{1cm}
-\begin{tabular}{|p{0.38\textwidth}|p{0.45\textwidth}|}
-\hline
-Integrante & Rol \\ \hline
- & Responsable de Documentación \\ \hline
- & Arquitecto \\ \hline
- & Líder de Desarrollo \\ \hline
- & Responsable de Calidad \\ \hline
-\end{tabular}
-\vfill
-Periodo académico:\par
-Fecha de entrega:\par
-\vspace{0.5cm}
-\url{https://github.com/Danxxx777/TA-PFC-E2-PFC-Entrega-2}
-\end{titlepage}
-\tableofcontents
-\newpage
-\input{secciones/00_entrega_1}
-\input{secciones/01_cambios}
-\input{secciones/02_arquitectura}
-\input{secciones/03_gateway}
-\input{secciones/04_api}
-\input{secciones/05_comunicacion}
-\input{secciones/06_seguridad}
-\input{secciones/07_contenedores}
-\input{secciones/08_resiliencia}
-\input{secciones/09_trazabilidad}
-\input{secciones/10_cap_riesgos}
-\input{secciones/11_adr}
-\input{secciones/12_prueba}
-\input{secciones/13_aportes}
-\input{secciones/14_ia}
-\printbibliography[title={Referencias}]
+
+\ByronPortada
+\setcounter{page}{2}
+\pagestyle{plain}
+\ByronResumen
+\ByronContexto
+\ByronObjetivos
+
+\CarlosTrabajosRelacionados
+
+\section{Requisitos}
+\ByronHistoriasUsuario
+
+\CarlosRequisitosNoFuncionales
+
+\input{arquitectura/justificacion.tex}
+\input{arquitectura/c4.tex}
+\input{desarrollo/comunicacion.tex}
+\input{arquitectura/cap-pacelc.tex}
+
+\CarlosRiesgosTecnicos
+
+\input{desarrollo/plan.tex}
+
+\ByronEvidenciasEsqueleto
+
+\ByronTablaAportes
+
+\section{Declaración de uso de inteligencia artificial}
+Como antecedente general del repositorio, OpenAI Codex (familia GPT-6)
+se utilizó para preparar el código inicial del esqueleto y sus pruebas
+automatizadas y ejecutar las comprobaciones registradas en \texttt{BITACORA.md}.
+
+\CarlosDeclaracionIA
+\ByronDeclaracionIntegracion
+\input{desarrollo/declaracion-ia.tex}
+\ByronDeclaracionesRegistradas
+
+\input{e2/index.tex}
+
+\printbibliography[heading=bibnumbered,title={Referencias}]
+
 \end{document}
